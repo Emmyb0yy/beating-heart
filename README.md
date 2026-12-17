@@ -4,7 +4,7 @@ A beating human heart built only from code. Start it, push it from rest to a spr
 
 No 3D models, no textures, no image files. The shape, the motion, the drawings and the sound all come from code in this folder, with three.js vendored for WebGL.
 
-**Live:** _link goes here once it is hosted on GitHub Pages_
+**Live:** https://emmyb0yy.github.io/beating-heart/
 
 Demo videos: [landscape](media/heart-x-landscape-1920x1080.mp4) and [portrait](media/heart-ig-portrait-1080x1920.mp4).
 
