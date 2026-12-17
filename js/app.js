@@ -28,7 +28,13 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: true });
 } catch (e) {
-  renderer = new THREE.WebGL1Renderer({ canvas: glCanvas, antialias: true, alpha: true });
+  try {
+    renderer = new THREE.WebGL1Renderer({ canvas: glCanvas, antialias: true, alpha: true });
+  } catch (e2) {
+    const note = $('loading');
+    if (note) note.textContent = 'This heart needs WebGL. Turn on hardware acceleration, or open it in Chrome, Safari or Firefox.';
+    throw e2;
+  }
 }
 renderer.setClearColor(0x000000, 0);
 const dpr = Math.min(2, window.devicePixelRatio || 1);
