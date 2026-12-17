@@ -1,0 +1,14 @@
+{
+  "name": "beating-heart",
+  "private": true,
+  "type": "module",
+  "description": "A beating human heart, built from code. Tools in this file are only for the check and the video capture; the page itself needs no install.",
+  "scripts": {
+    "check": "node test/sim-check.mjs",
+    "video": "xvfb-run -a -s '-screen 0 1280x1024x24' node tools/render-video.mjs"
+  },
+  "devDependencies": {
+    "gl": "^8.1.6",
+    "@napi-rs/canvas": "^0.1.65"
+  }
+}

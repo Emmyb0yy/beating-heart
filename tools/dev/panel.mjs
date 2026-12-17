@@ -1,0 +1,21 @@
+import { createCanvas } from '@napi-rs/canvas';
+import fs from 'fs';
+import { registerFonts } from '../fonts-node.mjs';
+import { createHeartSim } from '../../js/sim.js';
+import * as I from '../../js/instruments.js';
+console.log('fonts', registerFonts());
+const sim = createHeartSim(); const rec = I.createRecorder();
+sim.start();
+const eff = +(process.env.EFF || 0.1); sim.setEffort(eff);
+for (let i = 0; i < 1500; i++) { sim.advance(0.004); rec.sample(sim); }
+const W = 360, H = 900, c = createCanvas(W * 2, H * 2), ctx = c.getContext('2d');
+ctx.scale(2, 2); ctx.fillStyle = I.PAL.paper; ctx.fillRect(0, 0, W, H);
+let y = 10;
+I.drawDial(ctx, 10, y, 160, 130, sim.state.hr, 60 + 120 * eff, true);
+I.drawReadings(ctx, 190, y, 160, 150, sim); y += 160;
+I.drawECG(ctx, 10, y, 340, 110, rec); y += 120;
+I.drawWiggers(ctx, 10, y, 340, 170, rec); y += 180;
+I.drawPVLoop(ctx, 10, y, 165, 160, rec); I.drawVolumes(ctx, 185, y, 165, 110, sim); y += 170;
+I.drawValves(ctx, 10, y, 340, 100, sim.state.open); y += 110;
+I.drawConduction(ctx, 10, y, 120, 110, sim);
+fs.writeFileSync('/tmp/panel.png', c.toBuffer('image/png'));

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart: a beating study, built from code</title>
+<meta name="claude:search" content="An interactive 3D human heart drawn as a printed medical teaching plate. Start it beating, move an exertion lever from rest to sprint, and switch between anatomy, cutaway, blood flow, electrical and exploded views with live ECG, pressure and valve instruments. A cardiac cycle simulator and anatomy explainer.">
+<meta name="description" content="A human heart you can start, speed up, cut open and take apart. No models, no textures. Just code.">
+<link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+<main class="plate" id="plate">
+  <section class="col col-left">
+    <p class="kicker">Human physiology <span class="dot">·</span> plate 04</p>
+    <p class="latin">cor humanum</p>
+    <h1 class="title">Heart</h1>
+    <p class="deck">Four chambers. One beat.</p>
+    <p class="lede">Around 100,000 times a day a spark from the sinoatrial node crosses the atria, pauses at the AV node, then runs down the septum and squeezes the ventricles from the apex up. At rest that moves about 5 litres of blood a minute.</p>
+
+    <div class="controls">
+      <div class="row start-row">
+        <button class="switch" id="start" aria-pressed="false"><span class="knob"></span><span class="lbl">Start</span></button>
+        <div class="phase" id="phase"><span class="phase-name">Not beating</span></div>
+      </div>
+
+      <label class="lever">
+        <span class="cap">Exertion <b id="target">72 bpm</b></span>
+        <input type="range" id="effort" min="0" max="1" step="0.001" value="0.1" aria-label="Exertion">
+        <span class="ticks"><i>rest</i><i>walk</i><i>jog</i><i>run</i><i>sprint</i></span>
+      </label>
+
+      <div class="views" role="tablist" aria-label="Views">
+        <button data-view="anatomy" class="on"><kbd>1</kbd>Anatomy</button>
+        <button data-view="cutaway"><kbd>2</kbd>Cutaway</button>
+        <button data-view="flow"><kbd>3</kbd>Blood flow</button>
+        <button data-view="electrical"><kbd>4</kbd>Electrical</button>
+        <button data-view="exploded"><kbd>5</kbd>Exploded</button>
+      </div>
+
+      <div class="row small">
+        <button class="chip" id="slow"><kbd>S</kbd>Slow motion</button>
+        <button class="chip" id="sound"><kbd>M</kbd>Sound</button>
+        <button class="chip" id="beep">Monitor beep</button>
+        <button class="chip" id="reset"><kbd>R</kbd>Reset</button>
+      </div>
+    </div>
+
+    <p class="narration" id="narration">Press Start, or the space bar.</p>
+
+    <footer class="foot">
+      <p>Figures marked <em>published</em> come from standard physiology texts. Everything the simulation produces is <em>modelled</em>: a lumped model of the circulation tuned to those figures, not a patient.</p>
+      <p>No 3D models, no textures, no image files. Shape, motion, drawings and sound are all made from code. An independent study, not medical advice.</p>
+    </footer>
+  </section>
+
+  <section class="col col-centre">
+    <div class="numeral" aria-hidden="true">IV</div>
+    <div class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <canvas id="labels"></canvas>
+      <div class="loading" id="loading">Drawing the specimen…</div>
+      <div class="view-name" id="viewName"><span>Anatomy</span><i>facies sternocostalis</i></div>
+    </div>
+    <canvas class="strip" id="strip"></canvas>
+  </section>
+
+  <section class="col col-right">
+    <canvas id="panel"></canvas>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
